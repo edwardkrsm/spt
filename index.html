@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPT Writing — Nghệ thuật Thuyết phục</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&family=DM+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1410;
+    --paper: #f7f3ed;
+    --cream: #ede7da;
+    --rust: #c4522a;
+    --rust-light: #f0c4b0;
+    --rust-dark: #8f3318;
+    --teal: #2a6b6b;
+    --teal-light: #d0ebe8;
+    --gold: #b8900a;
+    --gold-light: #f5e8c0;
+    --muted: #7a6f63;
+    --border: #d4c9b8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: var(--ink);
+    display: flex; align-items: center; gap: 0;
+    padding: 0;
+    height: 52px;
+    border-bottom: 2px solid var(--rust);
+  }
+  .nav-brand {
+    padding: 0 1.5rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    color: var(--paper);
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    border-right: 1px solid #333;
+    height: 100%;
+    display: flex; align-items: center;
+  }
+  .nav-tabs {
+    display: flex; align-items: stretch;
+    height: 100%; flex: 1;
+    overflow-x: auto;
+  }
+  .nav-tab {
+    padding: 0 1.1rem;
+    font-size: 12px; font-weight: 500;
+    color: #888;
+    cursor: pointer;
+    border: none; background: none;
+    border-right: 1px solid #2a2a2a;
+    height: 100%;
+    display: flex; align-items: center; gap: 6px;
+    transition: all 0.2s;
+    white-space: nowrap;
+    letter-spacing: 0.3px;
+  }
+  .nav-tab:hover { color: var(--paper); background: #252525; }
+  .nav-tab.active { color: var(--rust-light); background: #222; border-bottom: 2px solid var(--rust); }
+  .nav-tab .num {
+    width: 18px; height: 18px; border-radius: 50%;
+    background: #333; color: #777;
+    font-size: 10px; font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .nav-tab.active .num { background: var(--rust); color: #fff; }
+  .nav-progress {
+    margin-left: auto;
+    padding: 0 1.5rem;
+    font-size: 11px; color: #555;
+    white-space: nowrap;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .progress-dots { display: flex; gap: 4px; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: #333; transition: background 0.3s; }
+  .dot.done { background: var(--rust); }
+
+  /* ── SECTIONS ── */
+  .section { display: none; min-height: 100vh; padding-top: 52px; }
+  .section.active { display: block; }
+
+  /* ── HERO (Part 1) ── */
+  .hero {
+    display: grid; grid-template-columns: 1fr 1fr;
+    min-height: calc(100vh - 52px);
+  }
+  .hero-left {
+    background: var(--ink);
+    padding: 4rem 3rem;
+    display: flex; flex-direction: column; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .hero-left::before {
+    content: '"';
+    position: absolute; top: -40px; right: 20px;
+    font-family: 'Playfair Display', serif;
+    font-size: 280px; color: #222;
+    line-height: 1; pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-size: 10px; font-weight: 500; letter-spacing: 2px;
+    color: var(--rust); text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px; font-weight: 700;
+    color: var(--paper);
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+  }
+  .hero-title em { color: var(--rust-light); font-style: italic; }
+  .hero-desc {
+    font-size: 15px; color: #999; line-height: 1.7;
+    margin-bottom: 2.5rem; max-width: 380px;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--rust);
+    color: #fff; font-size: 13px; font-weight: 500;
+    padding: 12px 24px; border-radius: 4px;
+    cursor: pointer; border: none;
+    transition: all 0.2s;
+  }
+  .hero-cta:hover { background: var(--rust-dark); transform: translateY(-1px); }
+  .hero-cta svg { width: 16px; height: 16px; }
+  .hero-right {
+    background: var(--cream);
+    padding: 4rem 3rem;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .mindset-label {
+    font-size: 10px; font-weight: 500; letter-spacing: 2px;
+    color: var(--muted); text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .mindset-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 12px;
+    position: relative;
+  }
+  .mindset-card.bad { border-left: 4px solid #e06060; }
+  .mindset-card.good { border-left: 4px solid var(--teal); }
+  .mindset-card .badge {
+    font-size: 10px; font-weight: 600;
+    padding: 2px 8px; border-radius: 20px;
+    margin-bottom: 8px; display: inline-block;
+    letter-spacing: 0.5px;
+  }
+  .bad .badge { background: #fde8e8; color: #b03030; }
+  .good .badge { background: var(--teal-light); color: var(--teal); }
+  .mindset-card p { font-size: 13px; color: #444; line-height: 1.6; }
+  .arrow-bridge {
+    text-align: center; padding: 6px 0;
+    font-size: 20px; color: var(--muted);
+  }
+
+  /* ── CARDS & LAYOUT ── */
+  .content-area {
+    max-width: 900px; margin: 0 auto;
+    padding: 3rem 2rem 4rem;
+  }
+  .part-header {
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: flex-start; gap: 1.5rem;
+  }
+  .part-num {
+    width: 52px; height: 52px; border-radius: 50%;
+    background: var(--ink); color: var(--paper);
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 2px;
+  }
+  .part-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px; font-weight: 600;
+    color: var(--ink); line-height: 1.2;
+    margin-bottom: 6px;
+  }
+  .part-header p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+  .card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px; font-weight: 600;
+    color: var(--ink); margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .card-title .icon {
+    width: 32px; height: 32px; border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; flex-shrink: 0;
+  }
+  .icon-rust { background: var(--rust-light); }
+  .icon-teal { background: var(--teal-light); }
+  .icon-gold { background: var(--gold-light); }
+
+  /* ── BUBBLE COMPARE ── */
+  .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .bubble {
+    border-radius: 8px; padding: 1rem 1.25rem;
+    border: 1px solid;
+  }
+  .bubble-bad { background: #fff8f8; border-color: #f0c0c0; }
+  .bubble-good { background: #f5fcfb; border-color: #aaddd9; }
+  .bubble-label {
+    font-size: 10px; font-weight: 600;
+    letter-spacing: 1px; text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .bubble-bad .bubble-label { color: #b03030; }
+  .bubble-good .bubble-label { color: var(--teal); }
+  .bubble p { font-size: 13px; line-height: 1.65; color: #333; }
+  .bubble .verdict {
+    margin-top: 10px;
+    font-size: 12px; color: var(--muted);
+    padding-top: 8px; border-top: 1px solid #e8e8e8;
+    font-style: italic;
+  }
+
+  /* annotate inline */
+  .ann-c { background: #e8e4ff; color: #4a3fa0; padding: 1px 6px; border-radius: 4px; font-size: 11px; font-weight: 600; }
+  .ann-e { background: var(--gold-light); color: #7a5f00; padding: 1px 6px; border-radius: 4px; font-size: 11px; font-weight: 600; }
+  .ann-l { background: var(--teal-light); color: var(--teal); padding: 1px 6px; border-radius: 4px; font-size: 11px; font-weight: 600; }
+
+  .legend { display: flex; gap: 16px; margin-top: 12px; flex-wrap: wrap; }
+  .leg { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+
+  /* ── PSP MATRIX ── */
+  .psp-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+  .psp-col {
+    border: 1px solid var(--border); border-radius: 8px;
+    overflow: hidden; cursor: pointer;
+    transition: all 0.2s;
+  }
+  .psp-col:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+  .psp-col.selected { border-color: var(--rust); box-shadow: 0 0 0 2px var(--rust-light); }
+  .psp-head {
+    padding: 0.75rem 1rem;
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 1px; text-transform: uppercase;
+  }
+  .psp-p .psp-head { background: var(--rust-light); color: var(--rust-dark); }
+  .psp-s .psp-head { background: var(--teal-light); color: var(--teal); }
+  .psp-a .psp-head { background: var(--gold-light); color: var(--gold); }
+  .psp-body { padding: 0.75rem 1rem; }
+  .psp-question { font-size: 12px; color: var(--muted); margin-bottom: 6px; line-height: 1.5; }
+  .psp-example { font-size: 13px; color: var(--ink); font-weight: 500; line-height: 1.5; }
+  .psp-check { display: none; text-align: center; padding: 6px; font-size: 18px; }
+  .psp-col.selected .psp-check { display: block; }
+
+  /* ── DOMINO A-B-C-D ── */
+  .domino-flow { display: flex; align-items: stretch; gap: 0; margin: 1rem 0; }
+  .dom-block {
+    flex: 1;
+    border: 1px solid var(--border);
+    border-right: none;
+    overflow: hidden;
+  }
+  .dom-block:first-child { border-radius: 8px 0 0 8px; }
+  .dom-block:last-child { border-right: 1px solid var(--border); border-radius: 0 8px 8px 0; }
+  .dom-top {
+    padding: 0.6rem 0.75rem;
+    font-size: 10px; font-weight: 600; letter-spacing: 0.8px;
+    text-transform: uppercase;
+  }
+  .dom-letter { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 700; line-height: 1; }
+  .dom-bottom { padding: 0.6rem 0.75rem; font-size: 12px; color: var(--muted); line-height: 1.5; }
+  .dom-a .dom-top { background: #e8e4ff; color: #4a3fa0; }
+  .dom-b .dom-top { background: var(--rust-light); color: var(--rust-dark); }
+  .dom-c .dom-top { background: var(--teal-light); color: var(--teal); }
+  .dom-d .dom-top { background: var(--gold-light); color: var(--gold); }
+  .dom-a .dom-letter { color: #4a3fa0; }
+  .dom-b .dom-letter { color: var(--rust); }
+  .dom-c .dom-letter { color: var(--teal); }
+  .dom-d .dom-letter { color: var(--gold); }
+
+  .dom-example {
+    background: #fafafa; border: 1px solid var(--border);
+    border-radius: 8px; padding: 1rem 1.25rem;
+    font-size: 13px; line-height: 1.8; color: #333;
+    margin-top: 0.75rem;
+  }
+  .tag-a { background: #e8e4ff; color: #4a3fa0; padding: 1px 6px; border-radius: 4px; font-size: 11px; font-weight: 600; }
+  .tag-b { background: var(--rust-light); color: var(--rust-dark); padding: 1px 6px; border-radius: 4px; font-size: 11px; font-weight: 600; }
+  .tag-c { background: var(--teal-light); color: var(--teal); padding: 1px 6px; border-radius: 4px; font-size: 11px; font-weight: 600; }
+  .tag-d { background: var(--gold-light); color: var(--gold); padding: 1px 6px; border-radius: 4px; font-size: 11px; font-weight: 600; }
+
+  /* ── INTERACTIVE DRILL ── */
+  .drill-wrapper {
+    background: var(--ink);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .drill-header {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid #2a2a2a;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .drill-header h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px; color: var(--paper);
+  }
+  .drill-badge {
+    font-size: 11px; background: var(--rust);
+    color: #fff; padding: 3px 10px; border-radius: 20px;
+    font-weight: 500;
+  }
+  .drill-topic {
+    padding: 1.5rem;
+    border-bottom: 1px solid #2a2a2a;
+  }
+  .drill-topic-label { font-size: 10px; color: #666; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px; }
+  .drill-topic-text { font-size: 15px; color: var(--paper); font-style: italic; line-height: 1.5; }
+  .drill-steps { padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
+  .drill-step { }
+  .drill-step-header {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 6px;
+  }
+  .step-pill {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase;
+    padding: 3px 10px; border-radius: 20px;
+  }
+  .sp-a { background: #e8e4ff; color: #4a3fa0; }
+  .sp-b { background: var(--rust-light); color: var(--rust-dark); }
+  .sp-c { background: var(--teal-light); color: var(--teal); }
+  .sp-d { background: var(--gold-light); color: var(--gold); }
+  .step-q { font-size: 11px; color: #888; }
+  .drill-input {
+    width: 100%; background: #252525;
+    border: 1px solid #333; border-radius: 6px;
+    color: var(--paper); font-family: 'DM Sans', sans-serif;
+    font-size: 13px; padding: 10px 14px;
+    resize: none; line-height: 1.5;
+    transition: border 0.2s;
+  }
+  .drill-input:focus { outline: none; border-color: var(--rust); }
+  .drill-input::placeholder { color: #555; }
+  .drill-actions { padding: 0 1.5rem 1.5rem; display: flex; gap: 10px; align-items: center; }
+  .btn-primary {
+    background: var(--rust); color: #fff;
+    border: none; border-radius: 6px;
+    padding: 10px 20px; font-size: 13px; font-weight: 500;
+    cursor: pointer; transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-primary:hover { background: var(--rust-dark); }
+  .btn-secondary {
+    background: transparent; color: #777;
+    border: 1px solid #333; border-radius: 6px;
+    padding: 10px 20px; font-size: 13px;
+    cursor: pointer; transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-secondary:hover { border-color: #555; color: #aaa; }
+  .drill-topic-tabs {
+    display: flex; gap: 0;
+    border-bottom: 1px solid #2a2a2a;
+  }
+  .topic-tab {
+    padding: 0.75rem 1.25rem;
+    font-size: 12px; color: #666;
+    cursor: pointer; border: none; background: none;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+    flex: 1; text-align: center;
+  }
+  .topic-tab:hover { color: #aaa; }
+  .topic-tab.active { color: var(--rust-light); border-bottom-color: var(--rust); }
+
+  /* ── SKELETON BUILDER ── */
+  .skeleton-section {
+    background: var(--cream);
+    border-radius: 12px; overflow: hidden;
+    border: 1px solid var(--border);
+    margin-top: 1.25rem;
+  }
+  .skel-header {
+    background: var(--ink); padding: 1rem 1.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .skel-header h3 { font-family: 'Playfair Display', serif; font-size: 17px; color: var(--paper); }
+  .skel-rows { padding: 1rem; display: flex; flex-direction: column; gap: 8px; }
+  .skel-row { display: grid; grid-template-columns: 90px 1fr; gap: 12px; align-items: start; }
+  .skel-pill {
+    font-size: 10px; font-weight: 600;
+    padding: 4px 8px; border-radius: 20px;
+    text-align: center; white-space: nowrap; line-height: 1.4;
+  }
+  .sp1 { background: #e8e4ff; color: #4a3fa0; }
+  .sp2 { background: #dce8ff; color: #2a4fa0; }
+  .sp3 { background: var(--teal-light); color: var(--teal); }
+  .sp4 { background: var(--rust-light); color: var(--rust-dark); }
+  .sp5 { background: var(--teal-light); color: var(--teal); }
+  .sp6 { background: var(--gold-light); color: var(--gold); }
+  .skel-text { font-size: 13px; color: var(--ink); line-height: 1.65; }
+  .skel-text .key { font-weight: 500; }
+  .skel-text .slot { color: var(--muted); font-style: italic; }
+
+  /* ── PRACTICE AREA ── */
+  .practice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .practice-col {
+    background: #fff; border: 1px solid var(--border);
+    border-radius: 8px; overflow: hidden;
+  }
+  .practice-col-head {
+    padding: 0.75rem 1rem;
+    background: var(--cream);
+    border-bottom: 1px solid var(--border);
+    font-size: 12px; font-weight: 500; color: var(--muted);
+    text-transform: uppercase; letter-spacing: 0.8px;
+  }
+  .practice-col-body { padding: 0.75rem 1rem; }
+  .practice-step {
+    display: flex; gap: 8px; align-items: flex-start;
+    padding: 4px 0;
+    font-size: 13px; color: #333; line-height: 1.5;
+  }
+
+  /* ── SAMPLE PARA ── */
+  .sample-para {
+    background: #fff; border: 1px solid var(--border);
+    border-radius: 8px; padding: 1.5rem;
+    font-size: 14px; line-height: 2; color: #222;
+    position: relative;
+  }
+  .sample-para .show-ann-btn {
+    position: absolute; top: 1rem; right: 1rem;
+    font-size: 11px; background: var(--cream);
+    border: 1px solid var(--border); border-radius: 20px;
+    padding: 4px 12px; cursor: pointer; color: var(--muted);
+    transition: all 0.2s;
+  }
+  .sample-para .show-ann-btn:hover { background: var(--border); }
+  .sample-meta {
+    display: flex; gap: 12px; margin-top: 10px; flex-wrap: wrap;
+  }
+  .meta-chip {
+    font-size: 11px; color: var(--muted);
+    display: flex; align-items: center; gap: 4px;
+  }
+  .meta-chip strong { color: var(--ink); font-weight: 500; }
+
+  /* ── EXAM BANK ── */
+  .exam-grid { display: grid; gap: 8px; }
+  .exam-item {
+    background: #fff; border: 1px solid var(--border);
+    border-radius: 8px; padding: 1rem 1.25rem;
+    display: flex; gap: 12px; align-items: flex-start;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .exam-item:hover { border-color: var(--rust); background: #fff8f6; }
+  .exam-year {
+    font-size: 11px; font-weight: 600;
+    background: var(--cream); color: var(--muted);
+    padding: 3px 8px; border-radius: 4px;
+    white-space: nowrap; flex-shrink: 0; margin-top: 1px;
+  }
+  .exam-q { font-size: 13px; color: #333; line-height: 1.5; flex: 1; }
+  .exam-arrow { color: var(--muted); font-size: 16px; flex-shrink: 0; margin-top: 2px; }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    display: none; position: fixed;
+    inset: 0; background: rgba(0,0,0,0.7);
+    z-index: 200; align-items: center; justify-content: center;
+    padding: 2rem;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--paper);
+    border-radius: 12px; max-width: 640px; width: 100%;
+    max-height: 80vh; overflow-y: auto;
+  }
+  .modal-head {
+    background: var(--ink); padding: 1.25rem 1.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+    position: sticky; top: 0;
+  }
+  .modal-head h3 { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--paper); }
+  .modal-close {
+    background: none; border: none; color: #888;
+    font-size: 22px; cursor: pointer; line-height: 1;
+  }
+  .modal-close:hover { color: #fff; }
+  .modal-body { padding: 1.5rem; }
+  .modal-prompt {
+    background: var(--cream); border-radius: 8px; padding: 1rem;
+    font-size: 14px; font-style: italic; color: var(--ink);
+    margin-bottom: 1.5rem; border-left: 3px solid var(--rust);
+    border-radius: 0 8px 8px 0;
+  }
+  .modal-psp { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-bottom: 1.25rem; }
+  .modal-psp-col { border-radius: 8px; padding: 0.75rem; font-size: 12px; }
+  .modal-psp-col .ph { font-size: 10px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; margin-bottom: 4px; }
+  .mp-p { background: var(--rust-light); }
+  .mp-p .ph { color: var(--rust-dark); }
+  .mp-s { background: var(--teal-light); }
+  .mp-s .ph { color: var(--teal); }
+  .mp-a { background: var(--gold-light); }
+  .mp-a .ph { color: var(--gold); }
+  .modal-psp-col p { color: var(--ink); line-height: 1.5; }
+
+  .modal-abcd { display: flex; flex-direction: column; gap: 6px; margin-bottom: 1.25rem; }
+  .abcd-row {
+    display: grid; grid-template-columns: 90px 1fr;
+    gap: 10px; align-items: start;
+  }
+  .abcd-row p { font-size: 13px; color: #333; line-height: 1.5; }
+  .modal-para {
+    background: #fff; border: 1px solid var(--border);
+    border-radius: 8px; padding: 1rem;
+    font-size: 13px; line-height: 1.85; color: #222;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .section.active .content-area { animation: fadeUp 0.35s ease; }
+  .section.active .hero-left { animation: fadeUp 0.3s ease; }
+  .section.active .hero-right { animation: fadeUp 0.3s ease 0.1s both; }
+
+  /* responsive */
+  @media (max-width: 700px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 3rem 1.5rem; }
+    .hero-right { padding: 2rem 1.5rem; }
+    .hero-title { font-size: 30px; }
+    .compare-grid, .psp-grid, .practice-grid, .modal-psp { grid-template-columns: 1fr; }
+    .domino-flow { flex-direction: column; }
+    .dom-block { border-right: 1px solid var(--border); border-bottom: none; }
+    .dom-block:first-child { border-radius: 8px 8px 0 0; }
+    .dom-block:last-child { border-radius: 0 0 8px 8px; }
+    .nav-brand { display: none; }
+    .content-area { padding: 2rem 1rem 3rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">SPT Writing</div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showSection(0)" id="tab-0">
+      <span class="num">1</span> Tư duy
+    </button>
+    <button class="nav-tab" onclick="showSection(1)" id="tab-1">
+      <span class="num">2</span> Ma trận P.S.P
+    </button>
+    <button class="nav-tab" onclick="showSection(2)" id="tab-2">
+      <span class="num">3</span> Domino A-B-C-D
+    </button>
+    <button class="nav-tab" onclick="showSection(3)" id="tab-3">
+      <span class="num">4</span> Thực chiến
+    </button>
+  </div>
+  <div class="nav-progress">
+    <div class="progress-dots">
+      <div class="dot done" id="dot-0"></div>
+      <div class="dot" id="dot-1"></div>
+      <div class="dot" id="dot-2"></div>
+      <div class="dot" id="dot-3"></div>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════ SECTION 0: TƯ DUY ══════════ -->
+<div class="section active" id="sec-0">
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-eyebrow">SPT Writing · Buổi học nền tảng</div>
+      <h1 class="hero-title">Viết để<br><em>Thuyết phục</em> —<br>không phải<br>để trả bài</h1>
+      <p class="hero-desc">Giám khảo không chấm tiếng Anh của em "tây" đến mức nào. Họ chấm xem lập luận của em có đủ sắc bén để khiến một người hoài nghi phải gật đầu hay không.</p>
+      <button class="hero-cta" onclick="showSection(1)">
+        Bắt đầu học
+        <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"/></svg>
+      </button>
+    </div>
+    <div class="hero-right">
+      <div class="mindset-label">Hai tư duy — hai kết quả</div>
+      <div class="mindset-card bad">
+        <div class="badge">❌ Tư duy sai</div>
+        <p>"Mình phải viết 150 chữ để chứng minh mình giỏi tiếng Anh. Phải dùng từ vựng khó, câu thật dài."</p>
+      </div>
+      <div class="arrow-bridge">↓</div>
+      <div class="mindset-card good">
+        <div class="badge">✓ Tư duy đúng</div>
+        <p>"Mình phải dùng <strong>Logic và Dẫn chứng</strong> để khiến giám khảo — người đang hoài nghi — phải gật đầu đồng ý với mình."</p>
+      </div>
+
+      <div style="margin-top: 1.5rem; padding: 1rem; background: var(--cream); border-radius: 8px; border: 1px solid var(--border);">
+        <div style="font-size: 11px; font-weight: 600; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px;">Ba chân kiềng của lập luận thép</div>
+        <div style="display: flex; flex-direction: column; gap: 6px;">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <span class="ann-c">C</span><span style="font-size: 13px; color: #333;">Claim — Tuyên bố: Em muốn người ta tin điều gì?</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <span class="ann-e">E</span><span style="font-size: 13px; color: #333;">Evidence — Dẫn chứng: Sự thật đời sống nào chứng minh?</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <span class="ann-l">L</span><span style="font-size: 13px; color: #333;">Logic — Lí lẽ: Bằng cách nào E dẫn đến kết quả tốt?</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Trà sữa example + Writing compare -->
+  <div class="content-area" style="padding-top: 2rem;">
+    <div class="card">
+      <div class="card-title">
+        <span class="icon icon-rust">💬</span>
+        Ví dụ đời thường: Nghệ thuật rủ bạn đi trà sữa
+      </div>
+      <div class="compare-grid">
+        <div class="bubble bubble-bad">
+          <div class="bubble-label">❌ Ép buộc — không lí lẽ</div>
+          <p>"Ê, đi uống trà sữa đi. Trà sữa làm mình vui. Đi đi!"</p>
+          <div class="verdict">→ Bạn từ chối: "Ngon thì kệ mày, tao mệt." — Giám khảo cũng đánh trượt nếu bài viết chỉ có những câu khẳng định suông như vậy.</div>
+        </div>
+        <div class="bubble bubble-good">
+          <div class="bubble-label">✓ Thuyết phục — Claim + Evidence + Logic</div>
+          <p>"Ê, đi uống trà sữa đi <span class="ann-c">Claim</span>. Cả chiều nay mình làm bài nhóm quá tải, cần nạp đường để não tỉnh <span class="ann-l">Logic</span>. Quán đang giảm 50% cho học sinh, vừa xả stress vừa tiết kiệm <span class="ann-e">Evidence</span>. Đi luôn!"</p>
+          <div class="verdict">→ Bạn đứng lên đi ngay vì lập luận chặt chẽ, có nguyên nhân–kết quả, có bằng chứng không cãi được.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span class="icon icon-teal">📝</span>
+        Áp dụng vào bài thi: <em style="font-weight:400; color: var(--muted);">What are the benefits of doing voluntary work?</em>
+      </div>
+      <div class="compare-grid">
+        <div class="bubble bubble-bad">
+          <div class="bubble-label">❌ Cách viết yếu</div>
+          <p>"Doing voluntary work is very beneficial. It makes people better. Students can learn many things. Therefore, they can easily get a highly-paid job."</p>
+          <div class="verdict">→ Giám khảo: "Tại sao đi phát súp từ thiện lại giúp xin việc lương cao? Lí lẽ đâu? Dẫn chứng đâu?"</div>
+        </div>
+        <div class="bubble bubble-good">
+          <div class="bubble-label">✓ Lập luận thép</div>
+          <p>Doing voluntary work provides significant advantages for future career prospects <span class="ann-c">C</span>. When students volunteer at a local charity, they are often required to organize events and manage small budgets <span class="ann-e">E</span>. This practical exposure helps them develop real-world leadership and financial literacy skills <span class="ann-l">L</span>. Consequently, they stand out to corporate employers because they require less initial training.</p>
+          <div class="verdict">→ Giám khảo gật đầu: lập luận tuyến tính, chặt chẽ, thuyết phục hoàn toàn.</div>
+        </div>
+      </div>
+      <div class="legend">
+        <div class="leg"><span class="ann-c">C</span> Claim — tuyên bố</div>
+        <div class="leg"><span class="ann-e">E</span> Evidence — dẫn chứng</div>
+        <div class="leg"><span class="ann-l">L</span> Logic — lí lẽ</div>
+      </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 1.5rem;">
+      <button class="btn-primary" onclick="showSection(1)" style="font-size: 14px; padding: 13px 28px;">
+        Tiếp theo: Ma trận P.S.P →
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ SECTION 1: PSP ══════════ -->
+<div class="section" id="sec-1">
+  <div class="content-area">
+    <div class="part-header">
+      <div class="part-num">2</div>
+      <div>
+        <h2>Ma trận P.S.P — Tìm ý trong 60 giây</h2>
+        <p>Để không bao giờ bị "bí" ý tưởng, hãy nhìn đề bài qua 3 lăng kính. Chỉ cần chọn <strong>1 góc nhìn mạnh nhất</strong> để viết cho từng Ý.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span class="icon icon-rust">🔭</span>
+        Ba lăng kính bộ lọc
+      </div>
+      <div class="psp-grid">
+        <div class="psp-col psp-p">
+          <div class="psp-head">P — Personal</div>
+          <div class="psp-body">
+            <div class="psp-question">Việc này ảnh hưởng thế nào đến sức khỏe tinh thần, thể chất, hoặc kỹ năng sinh tồn của cá nhân?</div>
+            <div class="psp-example">Ví dụ (Housework): Xây dựng tính tự lập và khả năng tự lo cho bản thân.</div>
+          </div>
+        </div>
+        <div class="psp-col psp-s">
+          <div class="psp-head">S — Social</div>
+          <div class="psp-body">
+            <div class="psp-question">Việc này ảnh hưởng thế nào đến cách họ giao tiếp với gia đình, bạn bè, cộng đồng?</div>
+            <div class="psp-example">Ví dụ (Peer pressure): Tạo cảm giác thuộc về một tập thể, thúc đẩy động lực cùng tiến bộ.</div>
+          </div>
+        </div>
+        <div class="psp-col psp-a">
+          <div class="psp-head">P — Professional</div>
+          <div class="psp-body">
+            <div class="psp-question">Việc này tác động thế nào đến điểm số, kỹ năng chuyên môn, hoặc cơ hội việc làm tương lai?</div>
+            <div class="psp-example">Ví dụ (Lifelong learning): Đảm bảo kiến thức không lỗi thời trong thị trường lao động luôn thay đổi.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive PSP drill -->
+    <div class="card">
+      <div class="card-title">
+        <span class="icon icon-gold">⚡</span>
+        Thực hành: Chạy P.S.P cho đề thật
+      </div>
+      <div style="margin-bottom: 1rem; padding: 1rem; background: var(--cream); border-radius: 8px; border-left: 3px solid var(--rust); border-radius: 0 8px 8px 0;">
+        <div style="font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 4px;">Đề thi SPT 2025</div>
+        <div style="font-size: 14px; color: var(--ink); font-style: italic; line-height: 1.5;">Artificial Intelligence (AI) has become more popular around the world. What are the advantages of using AI in learning for students?</div>
+      </div>
+
+      <div style="font-size: 13px; color: var(--muted); margin-bottom: 12px;">Nhấn vào lăng kính phù hợp nhất để phát triển ý đầu tiên:</div>
+      <div class="psp-grid" id="psp-select">
+        <div class="psp-col psp-p" onclick="selectPSP('p')" id="psp-p">
+          <div class="psp-head">P — Personal</div>
+          <div class="psp-body">
+            <div class="psp-example">Học theo tốc độ riêng, không sợ bị đánh giá khi hỏi câu ngu.</div>
+          </div>
+          <div class="psp-check">✓</div>
+        </div>
+        <div class="psp-col psp-s" onclick="selectPSP('s')" id="psp-s">
+          <div class="psp-head">S — Social</div>
+          <div class="psp-body">
+            <div class="psp-example">Học sinh có thể cùng nhau tạo dự án học tập được AI hỗ trợ.</div>
+          </div>
+          <div class="psp-check">✓</div>
+        </div>
+        <div class="psp-col psp-a" onclick="selectPSP('a')" id="psp-a">
+          <div class="psp-head">P — Professional</div>
+          <div class="psp-body">
+            <div class="psp-example">AI giải đáp thắc mắc lập tức → lấp lỗ hổng kiến thức → điểm số tăng cao. ← <strong>Mạnh nhất</strong></div>
+          </div>
+          <div class="psp-check">✓</div>
+        </div>
+      </div>
+      <div id="psp-feedback" style="display: none; margin-top: 1rem; padding: 1rem; background: #f5fcfb; border: 1px solid #aaddd9; border-radius: 8px; font-size: 13px; color: var(--teal); line-height: 1.6;"></div>
+    </div>
+
+    <div style="display: flex; justify-content: space-between; margin-top: 1.5rem;">
+      <button class="btn-secondary" onclick="showSection(0)">← Tư duy</button>
+      <button class="btn-primary" onclick="showSection(2)">Tiếp theo: Domino A-B-C-D →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ SECTION 2: A-B-C-D ══════════ -->
+<div class="section" id="sec-2">
+  <div class="content-area">
+    <div class="part-header">
+      <div class="part-num">3</div>
+      <div>
+        <h2>Cơ chế Domino A-B-C-D</h2>
+        <p>Mỗi lập luận mạnh cần 4 quân domino đổ liên tiếp. Bỏ qua một quân → logic đứt gãy → giám khảo lập tức đặt câu hỏi "Tại sao?".</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="icon icon-rust">🃏</span> Bốn quân bài của lập luận thép</div>
+      <div class="domino-flow">
+        <div class="dom-block dom-a">
+          <div class="dom-top"><div class="dom-letter">A</div>Action</div>
+          <div class="dom-bottom">Người đó đang thực sự <strong>làm gì</strong>?</div>
+        </div>
+        <div class="dom-block dom-b">
+          <div class="dom-top"><div class="dom-letter">B</div>Consequence</div>
+          <div class="dom-bottom">Việc gì xảy ra <strong>ngay trong quá trình</strong> làm?</div>
+        </div>
+        <div class="dom-block dom-c">
+          <div class="dom-top"><div class="dom-letter">C</div>Internal Shift</div>
+          <div class="dom-bottom">Kỹ năng/thói quen nào được <strong>hình thành</strong> từ B?</div>
+        </div>
+        <div class="dom-block dom-d">
+          <div class="dom-top"><div class="dom-letter">D</div>Final Benefit</div>
+          <div class="dom-bottom">Thế giới thực <strong>đền đáp</strong> ra sao?</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="icon icon-teal">🔬</span> Demo: Lợi ích của làm tình nguyện (góc Sự nghiệp)</div>
+      <div class="dom-example">
+        <span class="tag-a">A</span> Sinh viên tham gia làm tình nguyện tại tổ chức từ thiện →
+        <span class="tag-b">B</span> Buộc phải tự tổ chức sự kiện và quản lý ngân sách nhỏ →
+        <span class="tag-c">C</span> Phát triển kỹ năng lãnh đạo thực tế và quản lý tài chính →
+        <span class="tag-d">D</span> Nổi bật trong mắt nhà tuyển dụng, không cần đào tạo lại từ đầu.
+      </div>
+      <div style="margin-top: 1rem; display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+        <div class="bubble bubble-bad">
+          <div class="bubble-label">❌ A nhảy thẳng sang D</div>
+          <p style="font-size: 12px;">"Làm tình nguyện rất tốt <span class="tag-a">A</span> vì nó giúp bạn dễ xin việc <span class="tag-d">D</span>." → Logic bị hổng hoàn toàn.</p>
+        </div>
+        <div class="bubble bubble-good">
+          <div class="bubble-label">✓ A → B → C → D đầy đủ</div>
+          <p style="font-size: 12px;">Mỗi bước trả lời được câu hỏi "Tại sao?" của bước trước → giám khảo không thể bắt bẻ.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive drill -->
+    <div class="drill-wrapper">
+      <div class="drill-header">
+        <h3>Luyện tập: Xếp Domino A-B-C-D</h3>
+        <span class="drill-badge">Tương tác</span>
+      </div>
+      <div class="drill-topic-tabs">
+        <button class="topic-tab active" onclick="switchTopic(0)">AI trong học tập</button>
+        <button class="topic-tab" onclick="switchTopic(1)">Gap year</button>
+        <button class="topic-tab" onclick="switchTopic(2)">Peer pressure</button>
+      </div>
+      <div class="drill-topic">
+        <div class="drill-topic-label">Đề bài đang luyện</div>
+        <div class="drill-topic-text" id="drill-q">What are the advantages of using AI in learning for students? — Góc nhìn: Academic</div>
+      </div>
+      <div class="drill-steps">
+        <div class="drill-step">
+          <div class="drill-step-header">
+            <span class="step-pill sp-a">A — Action</span>
+            <span class="step-q">Học sinh đang thực sự làm gì?</span>
+          </div>
+          <textarea class="drill-input" id="inp-a" rows="2" placeholder="Ví dụ: Học sinh sử dụng AI làm gia sư cá nhân..."></textarea>
+        </div>
+        <div class="drill-step">
+          <div class="drill-step-header">
+            <span class="step-pill sp-b">B — Consequence</span>
+            <span class="step-q">Việc gì xảy ra ngay trong quá trình đó?</span>
+          </div>
+          <textarea class="drill-input" id="inp-b" rows="2" placeholder="Ví dụ: AI cung cấp lời giải thích chi tiết ngay lập tức..."></textarea>
+        </div>
+        <div class="drill-step">
+          <div class="drill-step-header">
+            <span class="step-pill sp-c">C — Internal Shift</span>
+            <span class="step-q">Kỹ năng gì được hình thành?</span>
+          </div>
+          <textarea class="drill-input" id="inp-c" rows="2" placeholder="Ví dụ: Học sinh khắc phục lỗ hổng kiến thức ngay lập tức..."></textarea>
+        </div>
+        <div class="drill-step">
+          <div class="drill-step-header">
+            <span class="step-pill sp-d">D — Final Benefit</span>
+            <span class="step-q">Kết quả dài hạn trong thế giới thực là gì?</span>
+          </div>
+          <textarea class="drill-input" id="inp-d" rows="2" placeholder="Ví dụ: Đạt điểm số cao hơn trong kỳ thi thực tế..."></textarea>
+        </div>
+      </div>
+      <div class="drill-actions">
+        <button class="btn-primary" onclick="showModelAnswer()">Xem đáp án mẫu</button>
+        <button class="btn-secondary" onclick="clearDrill()">Làm lại</button>
+      </div>
+      <div id="model-answer" style="display:none; padding: 0 1.5rem 1.5rem;">
+        <div style="background: #1e2e1e; border-radius: 8px; padding: 1rem 1.25rem;">
+          <div style="font-size: 10px; color: #6aaa6a; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px;">Đáp án mẫu</div>
+          <div id="model-text" style="font-size: 13px; color: #c8e6c9; line-height: 1.8;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6-sentence skeleton -->
+    <div class="skeleton-section" style="margin-top: 1.25rem;">
+      <div class="skel-header">
+        <h3>Bộ xương 6 câu — nơi lắp A-B-C-D vào</h3>
+        <span style="font-size: 11px; background: var(--rust); color: #fff; padding: 3px 10px; border-radius: 20px;">Khung chuẩn</span>
+      </div>
+      <div class="skel-rows">
+        <div class="skel-row">
+          <span class="skel-pill sp1">Câu 1 · Mở đoạn</span>
+          <span class="skel-text"><span class="key">There are two major [advantages/problems] for individuals when it comes to</span> <span class="slot">[chủ đề].</span></span>
+        </div>
+        <div class="skel-row">
+          <span class="skel-pill sp2">Câu 2 · Claim 1</span>
+          <span class="skel-text"><span class="key">The primary [benefit/issue] is related to their [Professional/Personal/Social] life, as it helps them to</span> <span class="slot">[Claim 1 — chọn từ PSP].</span></span>
+        </div>
+        <div class="skel-row">
+          <span class="skel-pill sp3">Câu 3 · B + C</span>
+          <span class="skel-text"><span class="key">Specifically, by participating in this, individuals are forced to</span> <span class="slot">[B — Evidence],</span> <span class="key">which ultimately fosters</span> <span class="slot">[C — Shift]</span> <span class="key">and leads to</span> <span class="slot">[D — Benefit].</span></span>
+        </div>
+        <div class="skel-row">
+          <span class="skel-pill sp4">Câu 4 · Claim 2</span>
+          <span class="skel-text"><span class="key">Furthermore, another significant [advantage/drawback] is its impact on their [Personal/Social] development.</span></span>
+        </div>
+        <div class="skel-row">
+          <span class="skel-pill sp5">Câu 5 · B + C</span>
+          <span class="skel-text"><span class="key">For instance, when</span> <span class="slot">[A — Action situation],</span> <span class="key">people must</span> <span class="slot">[B],</span> <span class="key">thereby developing</span> <span class="slot">[C]</span> <span class="key">and ensuring</span> <span class="slot">[D].</span></span>
+        </div>
+        <div class="skel-row">
+          <span class="skel-pill sp6">Câu 6 · Kết đoạn</span>
+          <span class="skel-text"><span class="key">In conclusion, [chủ đề] clearly exerts a profound [positive/negative] influence on one's life.</span></span>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: flex; justify-content: space-between; margin-top: 1.5rem;">
+      <button class="btn-secondary" onclick="showSection(1)">← P.S.P</button>
+      <button class="btn-primary" onclick="showSection(3)">Tiếp theo: Thực chiến →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ SECTION 3: THỰC CHIẾN ══════════ -->
+<div class="section" id="sec-3">
+  <div class="content-area">
+    <div class="part-header">
+      <div class="part-num">4</div>
+      <div>
+        <h2>Thực chiến với đề thi thật</h2>
+        <p>Nhấn vào bất kỳ đề thi nào để xem quy trình PSP + A-B-C-D + đoạn văn hoàn chỉnh có chú thích C-E-L.</p>
+      </div>
+    </div>
+
+    <!-- Model worked example: AI -->
+    <div class="card">
+      <div class="card-title"><span class="icon icon-gold">🎯</span> Bài mẫu đã làm sẵn: AI in learning (2025)</div>
+      <div style="padding: 0.75rem 1rem; background: var(--cream); border-radius: 8px; margin-bottom: 1rem; font-size: 13px; font-style: italic; color: var(--ink); border-left: 3px solid var(--rust); border-radius: 0 8px 8px 0;">
+        Artificial Intelligence (AI) has become more popular around the world. What are the advantages of using AI in learning for students? <span style="font-style: normal; font-size: 11px; color: var(--muted);">— Mã đề 075, 2025</span>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 1rem;">
+        <div style="background: #fafafa; border: 1px solid var(--border); border-radius: 8px; padding: 1rem;">
+          <div style="font-size: 10px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 8px;">Bước 1: PSP → Chọn Academic</div>
+          <div class="psp-grid" style="grid-template-columns: 1fr;">
+            <div class="psp-col psp-a" style="cursor: default;">
+              <div class="psp-head">P — Professional/Academic ← Chọn</div>
+              <div class="psp-body"><div class="psp-example">AI giải đáp thắc mắc lập tức → điểm số tăng cao.</div></div>
+            </div>
+          </div>
+        </div>
+        <div style="background: #fafafa; border: 1px solid var(--border); border-radius: 8px; padding: 1rem;">
+          <div style="font-size: 10px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 8px;">Bước 2: Domino A-B-C-D</div>
+          <div style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; line-height: 1.5; color: #333;">
+            <div><span class="tag-a">A</span> Học sinh dùng AI làm gia sư cá nhân</div>
+            <div><span class="tag-b">B</span> AI giải thích chi tiết ngay lập tức bất cứ lúc nào</div>
+            <div><span class="tag-c">C</span> Học sinh lấp lỗ hổng kiến thức ngay, không cần chờ đến buổi học sau</div>
+            <div><span class="tag-d">D</span> Đạt điểm số cao hơn trong kỳ thi thực tế</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sample-para">
+        <button class="show-ann-btn" onclick="toggleAnnotations(this)">Hiện chú thích C-E-L</button>
+        <span class="skel-text" style="font-size:14px;">There are two major advantages for students when it comes to using Artificial Intelligence in their studies. <span class="hidden-ann" style="display:none;"> </span>The primary benefit is related to their academic performance, as it helps them to address knowledge gaps immediately. <span class="hidden-ann" style="display:none;"><span class="ann-c">Claim 1</span> </span>Specifically, when students encounter a difficult problem at night, AI can provide detailed step-by-step explanations instantly<span class="hidden-ann" style="display:none;"> <span class="ann-e">Evidence</span></span>, which ultimately allows them to master the concept<span class="hidden-ann" style="display:none;"> <span class="ann-l">Logic</span></span> and leads to significantly higher test scores. Furthermore, another significant advantage is its impact on their personal learning journey. For instance, when a student struggles with a concept their teacher has already moved past, AI can re-explain it at the student's own pace<span class="hidden-ann" style="display:none;"> <span class="ann-e">Evidence</span></span>, thereby building genuine confidence<span class="hidden-ann" style="display:none;"> <span class="ann-l">Logic</span></span> and ensuring no student is permanently left behind. In conclusion, AI clearly exerts a profound positive influence on students' academic lives.</span>
+        <div class="sample-meta">
+          <div class="meta-chip">📏 <strong>~148 chữ</strong></div>
+          <div class="meta-chip">📍 <strong>6 câu</strong></div>
+          <div class="meta-chip">✅ <strong>0 vi phạm Luật Cấm Dịch</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Practice topics -->
+    <div class="card">
+      <div class="card-title"><span class="icon icon-teal">📋</span> Bài tập nhóm — Nhấn đề để xem gợi ý PSP + A-B-C-D</div>
+      <div style="font-size: 13px; color: var(--muted); margin-bottom: 1rem;">5 phút mỗi đề: điền P.S.P và dựng khung A-B-C-D trước khi viết. Đây là tất cả đề thật từ 2022–2025.</div>
+      <div class="exam-grid">
+        <div class="exam-item" onclick="openModal('city')">
+          <span class="exam-year">2025</span>
+          <span class="exam-q">More and more people are leaving the countryside to live in cities. What are the advantages of this trend for individuals?</span>
+          <span class="exam-arrow">→</span>
+        </div>
+        <div class="exam-item" onclick="openModal('ai')">
+          <span class="exam-year">2025</span>
+          <span class="exam-q">Artificial Intelligence (AI) has become more popular. What are the advantages of using AI in learning for students?</span>
+          <span class="exam-arrow">→</span>
+        </div>
+        <div class="exam-item" onclick="openModal('peer')">
+          <span class="exam-year">2024</span>
+          <span class="exam-q">Teenagers' behaviours are often influenced by others in the same age group (peer pressure). What are the advantages of peer pressure?</span>
+          <span class="exam-arrow">→</span>
+        </div>
+        <div class="exam-item" onclick="openModal('lifelong')">
+          <span class="exam-year">2024</span>
+          <span class="exam-q">Lifelong learning is the process of gaining knowledge and skills throughout one's life. What are the advantages of lifelong learning?</span>
+          <span class="exam-arrow">→</span>
+        </div>
+        <div class="exam-item" onclick="openModal('housework')">
+          <span class="exam-year">2023</span>
+          <span class="exam-q">What are the advantages of sharing housework in the family?</span>
+          <span class="exam-arrow">→</span>
+        </div>
+        <div class="exam-item" onclick="openModal('voluntary')">
+          <span class="exam-year">2023</span>
+          <span class="exam-q">What are the benefits of doing voluntary work?</span>
+          <span class="exam-arrow">→</span>
+        </div>
+        <div class="exam-item" onclick="openModal('online')">
+          <span class="exam-year">2022</span>
+          <span class="exam-q">What problems do you think students face when studying online?</span>
+          <span class="exam-arrow">→</span>
+        </div>
+        <div class="exam-item" onclick="openModal('gap')">
+          <span class="exam-year">2022</span>
+          <span class="exam-q">Many young people take a gap year after finishing high school. Do you think this is a good trend? Why/Why not?</span>
+          <span class="exam-arrow">→</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: flex; justify-content: space-between; margin-top: 1.5rem;">
+      <button class="btn-secondary" onclick="showSection(2)">← Domino A-B-C-D</button>
+      <button class="btn-primary" onclick="showSection(0)" style="background: var(--teal);">↺ Ôn lại từ đầu</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="modal-title">Gợi ý PSP + A-B-C-D</h3>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+// ── NAVIGATION ──
+let current = 0;
+function showSection(n) {
+  document.querySelectorAll('.section').forEach((s,i) => {
+    s.classList.toggle('active', i === n);
+  });
+  document.querySelectorAll('.nav-tab').forEach((t,i) => {
+    t.classList.toggle('active', i === n);
+  });
+  for (let i = 0; i <= 3; i++) {
+    document.getElementById('dot-'+i).classList.toggle('done', i <= n);
+  }
+  current = n;
+  window.scrollTo(0, 0);
+}
+
+// ── PSP SELECT ──
+function selectPSP(type) {
+  ['p','s','a'].forEach(t => document.getElementById('psp-'+t).classList.remove('selected'));
+  document.getElementById('psp-'+type).classList.add('selected');
+  const fb = document.getElementById('psp-feedback');
+  const msgs = {
+    a: '✓ Xuất sắc! Góc nhìn Professional/Academic là mạnh nhất cho đề này. AI → giải thích tức thì [B] → lấp lỗ hổng kiến thức [C] → điểm số cao [D]. Chuỗi logic rất chặt.',
+    p: 'Ý này cũng được, nhưng hơi chung chung. Thử chuyển sang góc Academic — "AI giải đáp tức thì → điểm tăng" cụ thể và thuyết phục hơn nhiều.',
+    s: 'Góc Social khó phát triển cho đề AI. Thử chọn Professional — cụ thể hơn và dễ dựng chuỗi A-B-C-D hơn.'
+  };
+  fb.textContent = msgs[type];
+  fb.style.display = 'block';
+}
+
+// ── DRILL TOPICS ──
+const topics = [
+  {
+    q: 'What are the advantages of using AI in learning for students? — Góc: Academic',
+    a: ['A: Học sinh sử dụng AI làm gia sư cá nhân 24/7.',
+        'B: AI cung cấp lời giải thích chi tiết, từng bước cho bài toán khó ngay lập tức.',
+        'C: Học sinh khắc phục được lỗ hổng kiến thức ngay thay vì phải chờ đến buổi học sau.',
+        'D: Đạt điểm số cao hơn trong các kỳ thi thực tế và làm chủ được môn học.']
+  },
+  {
+    q: 'Do you think taking a gap year is a good trend? — Góc: Professional',
+    a: ['A: Học sinh dành 1 năm đi làm thêm hoặc thực tập trước khi vào đại học.',
+        'B: Họ buộc phải đối mặt với môi trường làm việc thực tế, đúng giờ, chịu trách nhiệm.',
+        'C: Tích lũy kinh nghiệm thực chiến và kỹ năng giao tiếp chuyên nghiệp.',
+        'D: CV nổi bật hơn các ứng viên khác, được nhà tuyển dụng ưu tiên.']
+  },
+  {
+    q: 'What are the advantages of peer pressure for teenagers? — Góc: Academic',
+    a: ['A: Học sinh chứng kiến bạn bè trong nhóm học tập chăm chỉ và đạt điểm cao.',
+        'B: Họ cảm thấy áp lực phải học nhiều hơn để không bị tụt hậu so với nhóm.',
+        'C: Dần hình thành thói quen học tập kỷ luật và tự giác mà không cần bố mẹ nhắc.',
+        'D: Kết quả học tập được cải thiện liên tục, tăng cơ hội vào đại học tốt.']
+  }
+];
+let currentTopic = 0;
+
+function switchTopic(n) {
+  currentTopic = n;
+  document.querySelectorAll('.topic-tab').forEach((t,i) => t.classList.toggle('active', i===n));
+  document.getElementById('drill-q').textContent = topics[n].q;
+  clearDrill();
+}
+
+function showModelAnswer() {
+  const t = topics[currentTopic];
+  document.getElementById('model-text').innerHTML = t.a.map((line,i) => {
+    const tags = ['<span class="tag-a">A</span>','<span class="tag-b">B</span>','<span class="tag-c">C</span>','<span class="tag-d">D</span>'];
+    return tags[i] + ' ' + line.substring(3);
+  }).join('<br>');
+  document.getElementById('model-answer').style.display = 'block';
+}
+
+function clearDrill() {
+  ['a','b','c','d'].forEach(k => { document.getElementById('inp-'+k).value = ''; });
+  document.getElementById('model-answer').style.display = 'none';
+}
+
+// ── ANNOTATION TOGGLE ──
+function toggleAnnotations(btn) {
+  const spans = btn.closest('.sample-para').querySelectorAll('.hidden-ann');
+  const showing = btn.textContent.includes('Hiện');
+  spans.forEach(s => s.style.display = showing ? 'inline' : 'none');
+  btn.textContent = showing ? 'Ẩn chú thích' : 'Hiện chú thích C-E-L';
+}
+
+// ── MODAL DATA ──
+const modalData = {
+  city: {
+    title: '2025 — City migration advantages',
+    prompt: 'More and more people are leaving the countryside to live in cities. What are the advantages of this trend for individuals?',
+    psp: {
+      p: 'Tiếp cận cơ sở hạ tầng y tế tốt hơn → sức khỏe được chăm sóc bài bản hơn.',
+      s: 'Mở rộng mạng lưới xã hội đa dạng → kết nối với người từ nhiều nền văn hóa.',
+      a: 'Cơ hội việc làm nhiều hơn và mức lương cao hơn → thu nhập cải thiện đáng kể. ← Mạnh nhất'
+    },
+    abcd: [
+      ['A', 'Người từ nông thôn chuyển đến thành phố lớn để làm việc.'],
+      ['B', 'Họ tiếp cận được hàng trăm cơ hội việc làm tại các công ty và khu công nghiệp.'],
+      ['C', 'Được đào tạo trong môi trường chuyên nghiệp, kỹ năng nghề nghiệp tăng nhanh.'],
+      ['D', 'Thu nhập tăng gấp 2–3 lần so với ở quê, nâng cao chất lượng cuộc sống.']
+    ],
+    para: 'There are two major advantages for individuals when it comes to migrating from rural areas to cities. The primary benefit is related to their professional life, as it helps them to access a far wider range of career opportunities. Specifically, by moving to an urban centre, workers are exposed to hundreds of job vacancies across multiple industries, which ultimately forces them to sharpen their professional skills and leads to significantly higher income levels. Furthermore, another significant advantage is its impact on their personal development. For instance, when individuals live in a diverse city environment, they must communicate and collaborate with people from various cultural backgrounds, thereby developing strong interpersonal skills and ensuring their adaptability in a globalized workforce. In conclusion, urban migration clearly exerts a profound positive influence on individuals\' lives.'
+  },
+  ai: {
+    title: '2025 — AI in learning advantages',
+    prompt: 'Artificial Intelligence (AI) has become more popular around the world. What are the advantages of using AI in learning for students?',
+    psp: {
+      p: 'Học theo tốc độ riêng, không sợ bị đánh giá khi đặt câu hỏi cơ bản.',
+      s: 'Hỗ trợ học sinh cộng tác tạo dự án nhóm với AI làm trung gian.',
+      a: 'AI giải đáp thắc mắc tức thì → lấp lỗ hổng ngay → điểm số tăng. ← Mạnh nhất'
+    },
+    abcd: [
+      ['A', 'Học sinh sử dụng AI làm gia sư cá nhân 24/7.'],
+      ['B', 'AI cung cấp lời giải thích chi tiết, từng bước cho bài toán khó ngay lập tức.'],
+      ['C', 'Học sinh khắc phục lỗ hổng kiến thức ngay, không cần chờ đến buổi học sau.'],
+      ['D', 'Đạt điểm số cao hơn trong kỳ thi thực tế và làm chủ được môn học.']
+    ],
+    para: 'There are two major advantages for students when it comes to using Artificial Intelligence in their studies. The primary benefit is related to their academic performance, as it helps them to address knowledge gaps immediately. Specifically, when students encounter a difficult problem at night, AI can provide detailed step-by-step explanations instantly, which ultimately allows them to master the concept and leads to significantly higher test scores. Furthermore, another significant advantage is its impact on their personal learning journey. For instance, when a student struggles with a concept their teacher has already moved past, AI can re-explain it at their own pace, thereby building genuine confidence and ensuring no student is permanently left behind. In conclusion, AI clearly exerts a profound positive influence on students\' academic lives.'
+  },
+  peer: {
+    title: '2024 — Peer pressure advantages',
+    prompt: 'Teenagers\' behaviours are often influenced by others in the same age group (peer pressure). What are the advantages of peer pressure?',
+    psp: {
+      p: 'Thúc đẩy học sinh rèn luyện thói quen tốt như tập thể thao, ăn uống lành mạnh.',
+      s: 'Tạo cảm giác thuộc về tập thể, giảm cô đơn và tăng kết nối xã hội.',
+      a: 'Áp lực từ bạn bè thúc đẩy học chăm hơn → kết quả học tập cải thiện. ← Mạnh nhất'
+    },
+    abcd: [
+      ['A', 'Học sinh chứng kiến bạn bè trong nhóm học tập chăm chỉ và đạt điểm cao.'],
+      ['B', 'Họ cảm thấy áp lực phải học nhiều hơn để không bị tụt hậu.'],
+      ['C', 'Dần hình thành thói quen học tập kỷ luật và tự giác, không cần bố mẹ nhắc.'],
+      ['D', 'Kết quả học tập cải thiện liên tục, tăng cơ hội vào đại học tốt.']
+    ],
+    para: 'There are two major advantages for teenagers when it comes to experiencing peer pressure. The primary benefit is related to their academic development, as it helps them to cultivate stronger study habits naturally. Specifically, when surrounded by high-achieving classmates, teenagers feel compelled to match their peers\' effort and dedication, which ultimately fosters a culture of self-discipline and leads to consistently improved academic results. Furthermore, another significant advantage is its impact on their personal motivation. For instance, when a student sees their closest friends working towards ambitious university goals, they must set higher personal standards for themselves, thereby developing resilience and a goal-oriented mindset and ensuring they reach their full potential. In conclusion, peer pressure clearly exerts a profound positive influence on teenagers\' academic and personal growth.'
+  },
+  lifelong: {
+    title: '2024 — Lifelong learning advantages',
+    prompt: 'Lifelong learning is the process of gaining knowledge and skills throughout one\'s life. What are the advantages of lifelong learning?',
+    psp: {
+      p: 'Giữ cho trí não luôn hoạt động, giảm nguy cơ suy giảm nhận thức khi về già.',
+      s: 'Mở rộng vòng tròn xã hội khi tham gia các khóa học và cộng đồng học tập.',
+      a: 'Cập nhật kỹ năng liên tục → không bị lỗi thời trong thị trường lao động. ← Mạnh nhất'
+    },
+    abcd: [
+      ['A', 'Người lao động chủ động học thêm kỹ năng mới sau giờ làm hoặc cuối tuần.'],
+      ['B', 'Họ tiếp thu công nghệ và phương pháp làm việc mới nhất trong ngành.'],
+      ['C', 'Năng lực chuyên môn được cập nhật liên tục, không bị lạc hậu.'],
+      ['D', 'Được đánh giá cao hơn trong thăng tiến và giữ được việc làm ổn định.']
+    ],
+    para: 'There are two major advantages for individuals when it comes to practising lifelong learning. The primary benefit is related to their professional life, as it helps them to remain competitive in an ever-changing job market. Specifically, by consistently acquiring new skills and knowledge after formal education ends, professionals are forced to stay current with emerging technologies and industry trends, which ultimately fosters a high level of expertise and leads to greater career longevity and promotion opportunities. Furthermore, another significant advantage is its impact on their personal fulfilment. For instance, when individuals pursue learning out of genuine curiosity—whether through online courses or community workshops—they must step outside their comfort zone regularly, thereby developing mental agility and ensuring a higher quality of life well into old age. In conclusion, lifelong learning clearly exerts a profound positive influence on one\'s career and personal wellbeing.'
+  },
+  housework: {
+    title: '2023 — Sharing housework advantages',
+    prompt: 'What are the advantages of sharing housework in the family?',
+    psp: {
+      p: 'Trẻ em học cách tự chăm sóc bản thân → hình thành tính tự lập từ sớm.',
+      s: 'Cả gia đình cùng làm việc → tăng gắn kết và giảm xung đột. ← Mạnh nhất',
+      a: 'Rèn kỹ năng quản lý thời gian và tổ chức công việc, có lợi cho học tập.'
+    },
+    abcd: [
+      ['A', 'Trẻ em được phân công làm việc nhà hằng ngày như rửa bát, dọn phòng.'],
+      ['B', 'Chúng phải tự hoàn thành nhiệm vụ mà không ỷ lại vào bố mẹ.'],
+      ['C', 'Dần hình thành tính tự lập và ý thức trách nhiệm với không gian chung.'],
+      ['D', 'Trưởng thành thành người tự lập, có khả năng quản lý cuộc sống cá nhân tốt.']
+    ],
+    para: 'There are two major advantages for individuals when it comes to sharing housework within the family. The primary benefit is related to children\'s personal development, as it helps them to build independence from an early age. Specifically, by being assigned daily chores such as washing dishes and tidying their rooms, children are forced to take responsibility for their own tasks without relying on their parents, which ultimately fosters a strong sense of self-reliance and leads to better life management skills in adulthood. Furthermore, another significant advantage is its impact on family relationships. For instance, when every family member contributes to maintaining the household, they must communicate and cooperate regularly, thereby developing mutual respect and ensuring a more harmonious and connected family unit. In conclusion, sharing housework clearly exerts a profound positive influence on both personal growth and family dynamics.'
+  },
+  voluntary: {
+    title: '2023 — Voluntary work benefits',
+    prompt: 'What are the benefits of doing voluntary work?',
+    psp: {
+      p: 'Cải thiện sức khỏe tinh thần, giảm căng thẳng nhờ cảm giác có ích cho cộng đồng.',
+      s: 'Mở rộng mạng lưới xã hội, kết nối với người có cùng giá trị sống.',
+      a: 'Xây dựng kỹ năng lãnh đạo và quản lý thực tế → CV nổi bật. ← Mạnh nhất'
+    },
+    abcd: [
+      ['A', 'Sinh viên tham gia làm tình nguyện tại tổ chức từ thiện địa phương.'],
+      ['B', 'Họ buộc phải tự tổ chức sự kiện và quản lý ngân sách nhỏ.'],
+      ['C', 'Phát triển kỹ năng lãnh đạo thực tế và khả năng quản lý tài chính.'],
+      ['D', 'Nổi bật trong mắt nhà tuyển dụng, không cần đào tạo lại từ đầu.']
+    ],
+    para: 'There are two major advantages for individuals when it comes to doing voluntary work. The primary benefit is related to their professional life, as it helps them to develop practical leadership skills that academic study cannot fully provide. Specifically, when students volunteer at a local charity, they are often required to organise events and manage small budgets independently, which ultimately fosters real-world project management abilities and leads to a significantly more attractive CV for competitive employers. Furthermore, another significant advantage is its impact on their social development. For instance, when volunteers work alongside people from different backgrounds towards a common goal, they must communicate, negotiate, and compromise effectively, thereby developing empathy and cultural awareness and ensuring they become well-rounded, socially responsible adults. In conclusion, voluntary work clearly exerts a profound positive influence on both one\'s career prospects and social character.'
+  },
+  online: {
+    title: '2022 — Online learning problems',
+    prompt: 'What problems do you think students face when studying online?',
+    psp: {
+      p: 'Môi trường học tại nhà đầy xao nhãng → khó tập trung, sức khỏe tâm lý ảnh hưởng.',
+      s: 'Thiếu tương tác trực tiếp với thầy cô và bạn bè → cô đơn, ít được hỗ trợ. ← Mạnh nhất',
+      a: 'Thiếu cơ sở hạ tầng kỹ thuật số → học tập gián đoạn → kết quả kém.'
+    },
+    abcd: [
+      ['A', 'Học sinh học online tại nhà thay vì đến trường hằng ngày.'],
+      ['B', 'Họ không có cơ hội đặt câu hỏi trực tiếp hay làm bài nhóm với bạn bè.'],
+      ['C', 'Thiếu sự tương tác xã hội dẫn đến cảm giác cô lập và mất động lực học tập.'],
+      ['D', 'Kết quả học tập suy giảm và sức khỏe tâm lý bị ảnh hưởng tiêu cực.']
+    ],
+    para: 'There are two major problems for students when it comes to studying online. The primary issue is related to their social life, as it deprives them of the essential human interaction that supports learning. Specifically, by attending classes through a screen, students are forced to communicate only through text or brief video calls, which ultimately undermines the collaborative spirit of learning and leads to feelings of isolation that severely damage motivation. Furthermore, another significant drawback is its impact on their academic performance. For instance, when students study from home surrounded by distractions such as social media and household noise, they must struggle to maintain focus without the structured environment of a classroom, thereby developing poor concentration habits and ensuring a decline in the quality and depth of their academic work. In conclusion, online learning clearly exerts a profound negative influence on students\' social wellbeing and academic achievement.'
+  },
+  gap: {
+    title: '2022 — Gap year',
+    prompt: 'Many young people take a gap year after finishing high school. Do you think this is a good trend? Why/Why not?',
+    psp: {
+      p: 'Đi du lịch, khám phá bản thân → hiểu rõ đam mê và định hướng nghề nghiệp hơn.',
+      s: 'Kết nối với người từ nhiều nền văn hóa → phát triển tư duy toàn cầu.',
+      a: 'Có thời gian đi làm thêm/thực tập → kinh nghiệm thực tế → CV nổi bật. ← Mạnh nhất'
+    },
+    abcd: [
+      ['A', 'Học sinh dành 1 năm đi làm thêm hoặc thực tập trước khi vào đại học.'],
+      ['B', 'Họ tiếp xúc với môi trường làm việc thực tế, có trách nhiệm và áp lực thật.'],
+      ['C', 'Tích lũy kinh nghiệm thực chiến và kỹ năng giao tiếp chuyên nghiệp.'],
+      ['D', 'CV nổi bật, được nhà tuyển dụng ưu tiên hơn ứng viên thiếu kinh nghiệm.']
+    ],
+    para: 'There are two major advantages for individuals when it comes to taking a gap year after high school. The primary benefit is related to their professional life, as it helps them to build genuine work experience before entering university. Specifically, by spending a year in part-time employment or internships, young people are forced to navigate real workplace pressures and responsibilities, which ultimately fosters professional communication skills and leads to a CV that stands out significantly to competitive employers. Furthermore, another significant advantage is its impact on their personal maturity. For instance, when young people travel or live independently during their gap year, they must manage their own finances, make important decisions, and solve unexpected problems without parental guidance, thereby developing resilience and self-reliance and ensuring they enter university as confident, capable individuals. In conclusion, taking a gap year clearly exerts a profound positive influence on one\'s career readiness and personal growth.'
+  }
+};
+
+function openModal(key) {
+  const d = modalData[key];
+  if (!d) return;
+  document.getElementById('modal-title').textContent = d.title;
+  const colors = { p: 'mp-p', s: 'mp-s', a: 'mp-a' };
+  const labels = { p: 'P — Personal', s: 'S — Social', a: 'P — Professional' };
+  document.getElementById('modal-body').innerHTML = `
+    <div class="modal-prompt">${d.prompt}</div>
+    <div style="font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px;">Bước 1: Ma trận P.S.P</div>
+    <div class="modal-psp">
+      ${['p','s','a'].map(k=>`<div class="modal-psp-col ${colors[k]}"><div class="ph">${labels[k]}</div><p>${d.psp[k]}</p></div>`).join('')}
+    </div>
+    <div style="font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px;">Bước 2: Domino A-B-C-D</div>
+    <div class="modal-abcd">
+      ${d.abcd.map(([l,t])=>`<div class="abcd-row"><span class="tag-${l.toLowerCase()}" style="padding:3px 10px;border-radius:4px;font-size:11px;font-weight:600;">${l}</span><p>${t}</p></div>`).join('')}
+    </div>
+    <div style="font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px;">Đoạn văn mẫu (~148 chữ)</div>
+    <div class="modal-para">${d.para}</div>
+  `;
+  document.getElementById('modal-overlay').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('open');
+}
+function closeModalOutside(e) {
+  if (e.target === document.getElementById('modal-overlay')) closeModal();
+}
+</script>
+</body>
+</html>
